@@ -22,28 +22,26 @@ int main(){
 
 void checkAppear(int array[], int size){
 
-    int count = 0;
-    int resultCount = 0;
-    int result[20];
-
     for(int i = 0; i < size ; i++){
 
-        for(int j = 0; j < size ; j++){
+        int count = 0;
+        for(int k = 0; k < i; k++){
 
-            if(array[i] == array[j]){
+            if(array[k] == array[i]){
                 count++;
             }
         }
 
-        if(count >= 2){
-            result[resultCount] = array[i];
-            resultCount++;
+        int total = 0;
+        for(int j = 0; j < size ; j++){
+
+            if(array[i] == array[j]){
+                total++;
+            }
         }
 
-        count = 0;
-    }
-
-    for(int i = 0; i < resultCount; i++){
-        cout << result[i] << " ";
+        if(count == 0 && total >= 2){
+            cout << array[i] << " ";
+        }
     }
 }
