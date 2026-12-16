@@ -1,51 +1,32 @@
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
-int main(){
+int main()
+{
+    int a[100], n;
+    cout << "Nhap so phan tu: ";
+    cin >> n;
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
 
-    int array[100], size, i;
-
-    cout << "Enter the size of the array: ";
-    cin >> size;
-
-    for(i = 0; i < size; i++){
-        cout << "array[ " << i << " ] = ";
-        cin >> array[i];
-    }
-
-    for(int j = 0; j < size; j++){
-        cout << array[j] << " ";
-    }
-
-    int count = 0;
-    int total = 0;
-
-    for(int j = 0; j < size; j++){
-
-        for(int k = 0; k < j; k++){
-            if(array[j] == array[k]){
-                count++;
+    for (int i = 0; i < n; i++)
+    {
+        int j = i + 1;
+        while (j < n)
+        {
+            if (a[j] == a[i])
+            {
+                for (int k = j; k < n - 1; k++)
+                    a[k] = a[k + 1];
+                n--;
             }
-        }
-
-        for(int k = 0; k < size; k++){
-            if(array[j] == array[k]){
-                total++;
-            }
-        }
-
-        if(count == 0 && total == 2 ){
-            array[j] = array[j-1];
+            else
+                j++;
         }
     }
 
-    cout << '\n';
-    for(int j = 0; j< size; j++){
-        cout << array[j] << " ";
-    }
-
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
+    cout << endl;
     return 0;
 }
-
-// 2 
-// 
