@@ -9,8 +9,11 @@ int main()
         cin >> a[i];
 
     for (int i = 0; i < n; i++)
-        cout << a[i] << " ";
-    cout << endl;
+    {
+        if (i > 0) cout << " ";
+        cout << a[i];
+    }
+    cout << "\n";
 
     int maxVal = a[0];
     for (int i = 1; i < n; i++)
@@ -22,7 +25,7 @@ int main()
         if (a[i] == maxVal)
             count++;
 
-    cout << maxVal << endl;
-    cout << count << endl;
+    cout << maxVal << "\n";
+    cout << count << "\n";
     return 0;
 }
